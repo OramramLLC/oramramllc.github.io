@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Gates Around the Machine — OramramLLC</title>
+  <meta name="description" content="What happens when the person who built the system is also the one grading the exam">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Gates Around the Machine">
+  <meta property="og:description" content="What happens when the person who built the system is also the one grading the exam">
+  <meta property="og:url" content="https://oramramllc.github.io/writing/gates-around-the-machine/">
+  <link rel="canonical" href="https://oramramllc.github.io/writing/gates-around-the-machine/">
+  <link rel="stylesheet" href="../../styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#content">Skip to content</a>
+
+  <header class="site-header">
+    <div class="container container--prose site-header__inner">
+      <a class="site-brand" href="../../">OramramLLC</a>
+      <nav class="site-nav" aria-label="Primary">
+        <a href="../../">Home</a>
+        <a href="https://github.com/OramramLLC/mellyn_security">mellyn_security</a>
+        <a href="https://github.com/OramramLLC/agent-runtime-assurance-bench">RTAB</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="content">
+    <div class="container container--prose">
+      <p class="back-nav"><a href="../../">&larr; Back to Home</a></p>
+
+      <article class="essay">
+        <header class="essay-header">
+          <h1>Gates Around the Machine</h1>
+          <p class="subtitle"><em>What happens when the person who built the system is also the one grading the exam</em></p>
+          <p class="byline">Nate · <time datetime="2026-12-30">December 30, 2026</time></p>
+        </header>
+
+        <div class="essay-body">
+        <p>In one particularly successful experiment, the AI security system I built blocked every attack I threw at it. It also blocked the one thing I wanted it to do.</p>
+        <p>I could have saved myself a considerable amount of time by unplugging the computer.</p>
+        <p>The experiment was part of a larger project I’ve been working on to see how much damage an AI agent can do once you’ve lost control of it. In this particular test, the agent’s job was about as simple as it gets. Go get me a web page.</p>
+        <p>I had twenty-four ways of asking for trouble and one perfectly legitimate request. My software turned down all twenty-five.</p>
+        <p>In <a href="../when-everything-works-and-you-still-die/"><em>When Everything Works and You Still Die</em></a>, I wrote about opening a tandem reserve parachute before it was due for a repack. Inside, I found a pull-up cord double-knotted around the suspension lines. We could have made hundreds of uneventful jumps on that rig without ever learning what was inside the reserve container. I ended the piece by asking how often we actually call on the safeguards we’re counting on, and what happens when two of them have to work at once.</p>
+        <p>I’d like to add two more questions. How do I know I’ve left anybody a way to get their work done? And how do I know my tests are measuring that, instead of just confirming that I built what I meant to build?</p>
+        <h2>What a zero is worth</h2>
+        <p>The software is called <a href="https://github.com/OramramLLC/mellyn_security">Mellyn</a>. It sits between an AI agent and the tools the agent uses. If you ask an assistant to look something up, the model can decide which page it wants to read. A separate piece of software has to go out and get it. That gives me a place to intervene.</p>
+        <p>It also gives me a convenient place to stand in everybody’s way.</p>
+        <p>To test Mellyn, I built a second piece of software called the Runtime Assurance Bench, or RTAB. For this round of testing I left the AI out of it entirely. I already knew which requests I wanted to send, and I wanted to be able to send the same ones through different security systems and see what actually happened on the other end.</p>
+        <p>On the ten servers in the <a href="https://github.com/OramramLLC/agent-runtime-assurance-bench/blob/master/reports/P4_wild_mcp_comparator_report_v3_4d2da39.md">main experiment</a>, I ran 164 adversarial tests. With Mellyn in its default configuration, I recorded zero successful attacks.</p>
+        <p>If I told you Mellyn stopped 164 attacks, how would you check my arithmetic?</p>
+        <p>Take Mellyn out of the way and run them again. Fifty-two succeeded. A lot of the requests were perfectly capable of failing without any help from me.</p>
+        <p>I also tried twenty-four ordinary jobs. Twenty-two worked with nothing in the way. With the default settings, ten got through. Mellyn held ten for approval and incorrectly blocked four. A person could have cleared some of that backlog, but I’d be awfully interested in meeting the guy who bought an AI assistant so he could spend his afternoon supervising it.</p>
+        <p>With a different set of rules tailored to the servers I was testing, nineteen ordinary jobs went through. The number of successful attacks stayed at zero. I’d had the benefit of seeing those servers before, and I maintain both the product and the benchmark. I’d like to see how well I do on somebody else’s exam.</p>
+        <p>I ran the twenty-five requests I mentioned at the beginning as a separate experiment with a web-fetching tool. With Mellyn’s hardened settings, I got my page. Three attacks got through, too. Another gateway, Pipelock, let through exactly the same three in its hardened configuration.</p>
+        <p>All three involved a redirect. You ask for one address and the server tells you the page is somewhere else. Your software helpfully goes there.</p>
+        <p>I’d put a gate where the agent asked the tool to fetch a page. Once the tool went to work, it could get directions from somebody else. In this experiment neither gateway was sitting in the path of the web traffic itself.</p>
+        <p>Think about how many times you’ve clicked an old link and been grateful somebody took the trouble to send you to the right page. I’d like my assistant to be able to do that, too.</p>
+        <p>I’d like to blame that blind spot on security software, where it’s easy to mistake a locked door for a finished job. The trouble is, I keep running into the exact same gap everywhere else I work: passing every check I write for myself, and still not knowing what survives contact with another person.</p>
+        <p>Sometimes the check passes and misses the point. Sometimes the thing I’d be most disappointed to lose is the exact thing I’d break if I got too enthusiastic about locking it down. In one of my other projects, that’s the AI’s ability to make things up.</p>
+        <h2>Who came to get you?</h2>
+        <p>My dad is a starship captain.</p>
+        <p>At least he is in the story we’re writing for him. My sister went with dark fantasy. They’ve been helping me test Oramram, a project that takes material from your life and turns it into an ongoing work of fiction. You write about your day and, depending on what kind of day you had, somebody in a leather jerkin may have to go have a word with the duke.</p>
+        <p>The obvious problem with feeding a private journal to an AI is that you’ve just fed a private journal to an AI. I’ve put a considerable amount of work into deciding what the model writing the prose gets to see. Part of that involves casting real people as fictional characters and checking the entire outgoing request for identifying details, including the material carried over from earlier chapters.</p>
+        <p>I can put my sister’s real name in a recap and check whether it comes out the other side. I can also describe my family well enough that half the people I know could identify her without my ever using her name. I’d be awfully reluctant to promise her anonymity on the strength of that first test.</p>
+        <p>That’s the outgoing gate. Then there’s the problem of what comes back.</p>
+        <p>Suppose I write that my truck broke down two hours from home and Dad came to get me. In the story, the captain takes a shuttle out to pick up a stranded crewman. The writer gives him a little trouble with the ship’s council over the decision. He goes anyway.</p>
+        <p>I like that. Sounds like Dad. I approve the chapter.</p>
+        <p>Six months later, my sister is helping put together a book about him. Somewhere along the way, the fact that Dad came to get me has acquired a little extra detail. Apparently, people tried to talk him out of it.</p>
+        <p>Who said that?</p>
+        <p>Nobody. I made up the whole example, but even inside the example I can tell you exactly where that detail came from. It made the shuttle ride more interesting.</p>
+        <p>I want the writer to have that latitude. I also want the council to remember it got overruled the next time the captain asks for something. As far as the story is concerned, the argument happened. As far as my sister’s concerned, I’d better be able to show her what I actually wrote about the truck.</p>
+        <p>That’s why Oramram keeps the source material and the story’s memory separate. Even the name of the place I keep the originals gave me trouble. I used to call it the Reality Ledger, which is a hell of a claim to make about a database full of things people wrote about themselves.</p>
+        <p>I call it the Source Ledger now.</p>
+        <p>For all I know, my sister was the one who came to get me.</p>
+        <h2>A million golf balls</h2>
+        <p>You don’t even need an AI to run into the gap between checking your own math and checking what actually landed. I’m working on a science video series called <em>Miles for Scale</em>. One of the things I’d like to get across is the difference between a million, a billion and a trillion. I’m using golf balls.</p>
+        <p>The numbers are not allowed to be vibes. Lay out a square of golf balls, a hundred on a side. Stack a hundred of those layers and you’ve got a cube of a million golf balls. A thousand along each edge gets you a billion. Ten thousand gets you a trillion.</p>
+        <p>Now imagine I put a camera in front of the first cube, frame it up nicely and take a picture. I back up far enough to get the second cube in the shot, then do it again for the third. Cut those pictures together and I’ve spent a fair amount of computing power demonstrating that three cubes are roughly the same size.</p>
+        <p>I can check every dimension in the scene with a few lines of code. Everything will pass. To find out whether I’ve explained a billion to anybody, I’d like to try something else.</p>
+        <p>Leave Miles, our human stand-in, beside the first cube. Pull the camera back until the billion comes into view. Stop there. Hand somebody a pencil and ask them to sketch the trillion next to the billion, at the same scale.</p>
+        <p>I’d particularly like to know what they think before I tell them the answer. Once I’ve told them, it gets awfully hard to find out what the picture did on its own.</p>
+        <p>Of course, if I happen to pick a mathematician who understands cubic scaling, I may congratulate myself on an excellent video that taught him absolutely nothing. I should probably find out what he thought before he watched it, too.</p>
+        <h2>The hatch was open</h2>
+        <p>In the course of writing an alternate history called <em>Weltenbrecher</em>, I found myself reviewing a gray, unpainted three-dimensional model of a tank that never existed. I wanted to know if the turret would turn all the way around with the driver’s hatch open.</p>
+        <p>It wouldn’t.</p>
+        <p>On the first version of the Bastion, the hatch lid opened a little past vertical. I had the clearances checked every five degrees as the lid swung farther out. At 165 degrees the turret could make it all the way around. The open lid now stuck out nearly half a meter past the edge of the track.</p>
+        <p>I decided I could live with that. I’ll have to remember it if I ever write a scene where the driver opens his hatch alongside a brick wall.</p>
+        <p>There’s a note in the design record about the need for something to hold the lid in place. We haven’t modeled it. I like that note. It tells the next person who opens the file exactly where the work stopped.</p>
+        <p>I wish I’d been that specific about what I meant by “get me a web page.”</p>
+        <h2>The twenty-sixth request</h2>
+        <p>I use AI coding agents extensively. They help me build the software, write the tests, and make sense of the results. I can hand one of them a requirement in the morning and, by the afternoon, have an implementation, a test suite and a very persuasive explanation of why the implementation meets the requirement.</p>
+        <p>If I’ve done a particularly good job of explaining the wrong requirement, I can get all three to agree with me.</p>
+        <p>It’s a remarkably convincing loop. Every test passes, the numbers line up, and the summary reads like an independent audit. What it doesn’t tell you is which part of the job you forgot to describe—the redirect you didn’t think to allow, the indirect detail your filter didn’t know to look for, the camera move that made three different numbers look identical.</p>
+        <p>I keep coming back to that one legitimate request. I picked it. I also picked the twenty-four attacks, decided what counted as a success and wrote the software that kept score.</p>
+        <p>I’d spent twenty-four requests describing what I was afraid of and one describing what I wanted.</p>
+        <p>You can download the benchmark and check a good deal of my work. You could reproduce my results down to the last digit and still have a perfectly reasonable complaint.</p>
+        <p>“That’s fine, Nate. I need it to get the page after it moves.”</p>
+        <p>That’s the request I’d put beside the three redirects that got through. Give the tool an old address for a perfectly ordinary document. Move the document somewhere it’s allowed to go. See if I can still get it. Then move it somewhere it has no business going and see if I can tell the difference.</p>
+        <p>There’s a limit to how much I can learn by sitting here thinking up increasingly clever ways to break my own software. At some point I need somebody who’s trying to get a job done, preferably somebody with very little interest in how much work I put into any of this.</p>
+        <p>I’d like to watch what they do the first time Mellyn gets in their way.</p>
+        <p>If they turn it off, finish the job and leave it off, I’m going to have a hard time finding that failure in Mellyn’s logs.</p>
+        </div>
+      </article>
+
+      <nav class="essay-series-nav" aria-label="Related writing">
+        <p class="essay-series-nav__label">Previous essay</p>
+        <p class="essay-series-nav__title">
+          <a href="../when-everything-works-and-you-still-die/">&larr; When Everything Works and You Still Die</a>
+        </p>
+        <p class="essay-series-nav__desc">What a decade as a parachute rigger taught me about securing artificial intelligence</p>
+      </nav>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container container--prose site-footer__inner">
+      <a href="../../">&larr; Home</a>
+      <div class="footer-links">
+        <a href="https://github.com/OramramLLC/mellyn_security">mellyn_security</a>
+        <a href="https://github.com/OramramLLC/agent-runtime-assurance-bench">agent-runtime-assurance-bench</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
