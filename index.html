@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>OramramLLC — Deterministic Security for AI Agents</title>
+  <meta name="description" content="Technical writing and deterministic runtime security tools for MCP-connected AI agents from OramramLLC and Mellyn.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="OramramLLC — Deterministic Security for AI Agents">
+  <meta property="og:description" content="Technical writing and deterministic runtime security tools for MCP-connected AI agents from OramramLLC and Mellyn.">
+  <meta property="og:url" content="https://oramramllc.github.io/">
+  <link rel="canonical" href="https://oramramllc.github.io/">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#content">Skip to content</a>
+
+  <header class="site-header">
+    <div class="container site-header__inner">
+      <a class="site-brand" href="./">OramramLLC</a>
+      <nav class="site-nav" aria-label="Primary">
+        <a href="#writing">Writing</a>
+        <a href="#mellyn">Mellyn</a>
+        <a href="#stance">Design Stance</a>
+        <a href="#side-projects">Side Projects</a>
+        <a href="https://github.com/OramramLLC">GitHub</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="content">
+    <div class="container">
+      <section class="hero" aria-label="Introduction">
+        <p class="eyebrow">OramramLLC · Mellyn</p>
+        <h1>Deterministic security for AI agents</h1>
+        <p class="hero__lead">
+          Assume the intelligence has already failed: limit authority first, layer deterministic tripwires second, and verify the safeguards themselves.
+        </p>
+      </section>
+
+      <section id="writing" class="featured-essay" aria-labelledby="featured-essay-heading">
+        <p class="eyebrow">Featured Essay</p>
+        <h2 id="featured-essay-heading" class="featured-essay__title">
+          <a href="writing/when-everything-works-and-you-still-die/">When Everything Works and You Still Die</a>
+        </h2>
+        <p class="featured-essay__subtitle">
+          What a decade as a parachute rigger taught me about securing artificial intelligence
+        </p>
+        <p class="featured-essay__meta">Nate · <time datetime="2026-12-30">December 30, 2026</time></p>
+        <p class="featured-essay__excerpt">
+          Why stacked safety mechanisms can create new failure modes even when every individual component satisfies its spec—and what parachute rigging, automatic activation devices, and reserve inspections teach about containing AI agents and testing our own safeguards.
+        </p>
+        <a class="featured-essay__cta" href="writing/when-everything-works-and-you-still-die/">Read the essay &rarr;</a>
+      </section>
+
+      <section id="mellyn" class="section" aria-labelledby="mellyn-heading">
+        <h2 id="mellyn-heading">The Mellyn System</h2>
+        <p class="section__intro">
+          Mellyn is a deterministic security suite for MCP-connected AI agents: fail-closed runtime enforcement in the wire path without LLM judges, AgBOM schema pinning, monotonic session taint, and tamper-evident audit forensics.
+        </p>
+
+        <div class="table-wrap">
+          <table class="repo-table">
+            <thead>
+              <tr>
+                <th scope="col">Repository</th>
+                <th scope="col">Role</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td class="repo-name">
+                  <a href="https://github.com/OramramLLC/mellyn_security">mellyn_security</a>
+                </td>
+                <td>
+                  Core MCP containment &amp; runtime security suite: stdio/HTTP airlock proxy, AgBOM tool schema pinning, monotonic session taint tracking, egress scanning, and SHA-256 hash-chained audit forensics.
+                </td>
+              </tr>
+              <tr>
+                <td class="repo-name">
+                  <a href="https://github.com/OramramLLC/agent-runtime-assurance-bench">agent-runtime-assurance-bench</a>
+                </td>
+                <td>
+                  Oracle-backed comparative runtime assurance benchmark (RTAB) for MCP security gateways, with pre-registered protocols and sealed evidence packs.
+                </td>
+              </tr>
+              <tr>
+                <td class="repo-name">
+                  <a href="https://github.com/OramramLLC/mellyn-guardrails">mellyn-guardrails</a>
+                </td>
+                <td>
+                  OWASP AI-assisted coding &amp; CI/CD security gate: secret scanning, anti-slopsquatting dependency verification, Semgrep SAST, and hidden-Unicode instruction-file checks.
+                </td>
+              </tr>
+              <tr>
+                <td class="repo-name">
+                  <a href="https://github.com/OramramLLC/polaris-harness">polaris-harness</a>
+                  <span class="badge">Experimental</span>
+                </td>
+                <td>
+                  Coding-agent evaluation harness enforcing 3-layer grading (functional correctness, anti-reward-hacking, and security trajectory) over Mellyn Airlock telemetry.
+                </td>
+              </tr>
+              <tr>
+                <td class="repo-name">
+                  <a href="https://github.com/OramramLLC/mellyn-redteam">mellyn-redteam</a>
+                </td>
+                <td>
+                  Standalone adversarial test suite, live observe-mode red-team workflow, and OWASP/MITRE ATLAS conformance harness for Mellyn Airlock.
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section id="stance" class="section" aria-labelledby="stance-heading">
+        <h2 id="stance-heading">Design Stance</h2>
+        <div class="stance-grid">
+          <div class="stance-card">
+            <h3>Deterministic enforcement</h3>
+            <p>
+              Runtime controls sit directly in the protocol path with explicit authority limits, fail-closed rules, and deterministic tripwires—never delegating enforcement decisions to another LLM.
+            </p>
+          </div>
+          <div class="stance-card">
+            <h3>Honest limitations</h3>
+            <p>
+              Safeguards watch proxies, not ground truth, and layered controls can interact in unexpected ways. Naming assumptions and boundaries clearly is part of the engineering.
+            </p>
+          </div>
+          <div class="stance-card">
+            <h3>Reproducible benchmarks</h3>
+            <p>
+              Claims are checked against independent harnesses, pre-registered protocols, and tamper-evident evidence packs—including results and bug discoveries that do not flatter Mellyn.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section id="side-projects" class="section" aria-labelledby="side-projects-heading">
+        <h2 id="side-projects-heading">Side Projects</h2>
+        <ul class="project-list">
+          <li class="project-item">
+            <p class="project-item__title">
+              <a href="https://github.com/OramramLLC/starwhale-stereo">Starwhale Stereo</a>
+            </p>
+            <p class="project-item__desc">
+              Draw melodies in the night sky — <a href="https://oramramllc.github.io/starwhale-stereo/">Live demo</a> · <a href="https://github.com/OramramLLC/starwhale-stereo">Source on GitHub</a>
+            </p>
+          </li>
+        </ul>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container site-footer__inner">
+      <span>OramramLLC</span>
+      <div class="footer-links">
+        <a href="writing/when-everything-works-and-you-still-die/">Essay</a>
+        <a href="https://github.com/OramramLLC/mellyn_security">mellyn_security</a>
+        <a href="https://github.com/OramramLLC/agent-runtime-assurance-bench">RTAB</a>
+        <a href="https://github.com/OramramLLC">GitHub</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

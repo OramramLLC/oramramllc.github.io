@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>When Everything Works and You Still Die — OramramLLC</title>
+  <meta name="description" content="What a decade as a parachute rigger taught me about securing artificial intelligence">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="When Everything Works and You Still Die">
+  <meta property="og:description" content="What a decade as a parachute rigger taught me about securing artificial intelligence">
+  <meta property="og:url" content="https://oramramllc.github.io/writing/when-everything-works-and-you-still-die/">
+  <link rel="canonical" href="https://oramramllc.github.io/writing/when-everything-works-and-you-still-die/">
+  <link rel="stylesheet" href="../../styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#content">Skip to content</a>
+
+  <header class="site-header">
+    <div class="container container--prose site-header__inner">
+      <a class="site-brand" href="../../">OramramLLC</a>
+      <nav class="site-nav" aria-label="Primary">
+        <a href="../../">Home</a>
+        <a href="https://github.com/OramramLLC/mellyn_security">mellyn_security</a>
+        <a href="https://github.com/OramramLLC/agent-runtime-assurance-bench">RTAB</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="content">
+    <div class="container container--prose">
+      <p class="back-nav"><a href="../../">&larr; Back to Home</a></p>
+
+      <article class="essay">
+        <header class="essay-header">
+          <h1>When Everything Works and You Still Die</h1>
+          <p class="subtitle"><em>What a decade as a parachute rigger taught me about securing artificial intelligence</em></p>
+          <p class="byline">Nate · <time datetime="2026-12-30">December 30, 2026</time></p>
+        </header>
+
+        <div class="essay-body">
+        <p>There’s a particular way to die while skydiving in which every piece of equipment you’re carrying works exactly as designed. You deploy your main parachute too low. It starts to open, your automatic activation device fires on cue, and your reserve opening sequence begins right on top of it. Nothing has malfunctioned, and two parachutes end up fighting for the same airspace.</p>
+        <p>I’ve been an FAA Senior Parachute Rigger since 2015 and a tandem instructor for seven years, and I’ve served as a USPA Safety &amp; Training Advisor. I’ve made more than 6,000 jumps, a lot of them on gear I packed myself, main and reserve. For most of that time, I had no reason to think that work would have anything useful to say about artificial intelligence. I’m starting to reconsider that.</p>
+        <h2>The machine that assumes you’ve failed</h2>
+        <p>Most modern sport rigs include an automatic activation device, or AAD. On an <a href="https://www.cypres.aero/wp-content/uploads/2025/09/991002_cypres_2_user_guide-en.pdf#page=12">Expert CYPRES</a> in its standard configuration, if you’re still falling faster than about 78 mph as you pass roughly 750 feet above the ground, the device is designed to cut the loop holding your reserve container closed. That starts the deployment sequence. Getting an open parachute over your head is another matter.</p>
+        <p>What makes the AAD interesting is how little it needs to know about why it’s intervening. It doesn’t care whether I’ve lost consciousness, gotten disoriented, had a malfunction, or just made a monumentally stupid decision. It doesn’t model my intentions or try to predict every chain of events that might kill me. It watches a handful of physical conditions and acts when they cross a threshold.</p>
+        <p>The entire premise of the device is that a trained, experienced, otherwise competent human being may still fail to perform the single most important action of their life. I consider carrying one basic prudence. For students, the <a href="https://www.uspa.org/SIM/4">U.S. Parachute Association</a> requires one.</p>
+        <h2>Assume the intelligence has already failed</h2>
+        <p>A lot of the public conversation around AI security focuses on preventing people from manipulating models into doing things they shouldn’t. That work matters, and I hope it continues.</p>
+        <p>I’m more interested in what happens one step further down the failure chain. Suppose the attacker has already won. The model is compromised and actively hostile to its operator. What authority does it still hold? What data can it reach, what actions can it trigger, and which consequences are irreversible? Which protections still hold when the intelligence inside them can no longer be trusted?</p>
+        <p>Here the analogy needs an honest caveat. An AAD is built for incapacity, not hostility. Gravity doesn’t read the manual and then fall at 77 mph. A compromised agent can.</p>
+        <p>An agent can spread an activity over time or break it into steps that each look routine. That’s worth keeping in mind when we talk about two kinds of protection that often get lumped together.</p>
+        <p>The first is a tripwire, a monitor that watches behavior and acts when a threshold is crossed. That’s the AAD. Simple tripwires can be cheap, fast, and indifferent to intent. Their usefulness depends on how closely the conditions they can detect track the danger we care about.</p>
+        <p>The second is a limit on authority. If an agent has no way to write to the payments database, either directly or through any tool, service, or person it can enlist, it can’t talk its way into making a payment. The hard part is establishing that you’ve accounted for all those routes.</p>
+        <h2>The permissions were legitimate</h2>
+        <p>Imagine an agent that can read confidential customer records and post updates to a public support forum. Both permissions make sense for the work it does. The trouble starts when something it learned from a customer record ends up in a public reply.</p>
+        <p>You could check every action against a list of permissions and come away satisfied. The agent was allowed to read the record. It was allowed to post the reply. What you needed to know was whether that information was allowed to travel from one place to the other, even if the agent read it an hour ago and handed the writing off to a second agent.</p>
+        <p>A capable agent may be extraordinary at figuring out how to accomplish a task. That ability should have no bearing on whether it has permission to do it. I’d start by giving it the narrowest authority the job allows, then ask what it can do with those permissions in combination. Tripwires still earn their place on top of that.</p>
+        <h2>The problem with safety equipment</h2>
+        <p>Go back to that low pull. Parachutes take time and altitude to open. While the main is inflating, you can still be falling fast enough for the AAD to fire. Now you’ve got two parachutes deploying into the same airspace. The outcomes range from a survivable two-canopy flight to a fatal entanglement. The <a href="https://www.cypres.aero/wp-content/uploads/2025/09/991002_cypres_2_user_guide-en.pdf#page=32">CYPRES 2 user’s guide</a> explicitly warns about the risk of two canopies out after a low main deployment.</p>
+        <p>The main deployment system worked. The AAD worked. The reserve deployment system worked. The interaction between them created a new hazard.</p>
+        <p>Notice what the Expert CYPRES actually measures. It never checks whether I have a parachute over my head. It measures altitude and vertical speed. In the middle of a low deployment, every sensor can be right while the emergency the device is designed to address may already be resolving itself.</p>
+        <p>A safeguard often can’t observe the thing it actually cares about. It watches a proxy instead. And when you stack safeguards, one layer can quietly invalidate the assumptions another depends on.</p>
+        <p>Systems engineers know this problem well. In <a href="https://mitpress.mit.edu/9780262016629/engineering-a-safer-world/">Engineering a Safer World</a>, Nancy Leveson describes how accidents can emerge from interactions between components that each satisfy their individual specifications. Every safeguard we add to an AI system brings its own assumptions about what the rest of the system will do.</p>
+        <p>Consider a hypothetical company that puts two safeguards between an AI agent and the services it uses. One removes sensitive details from messages and strips unfamiliar labels before passing them along. The other relies on a label that tells it which messages originated in a confidential source. Without that label, it treats the message as ordinary traffic.</p>
+        <p>Each safeguard passes its own tests. Put them together and the first quietly removes the very thing the second needs to do its job. I’d want to know what happens when that label goes missing before I put much stock in either test result.</p>
+        <p>People are part of the system, too. Pair a cautious anomaly detector with a rule that every flagged action needs human approval. If an operator spends all morning clearing harmless requests, by lunchtime you may have trained them to click “approve” on reflex. How much protection does that approval gate buy you on the hundredth request?</p>
+        <h2>Who inspects the inspector?</h2>
+        <p>Follow that line of thinking far enough and you hit an uncomfortable problem in security evaluation. The moment you build a mechanism to check another mechanism, you’ve added a component whose own trustworthiness has to be questioned.</p>
+        <p>In skydiving, we check each other’s handles and pins before boarding. In the U.S., <a href="https://www.law.cornell.edu/cfr/text/14/105.43">federal rules</a> require a certificated rigger to pack the reserve on a sport rig and set limits on how long that pack job is good for. When I say I’m willing to bet my life on my own rigging, I mean it literally. My own practice is to have another rigger check my work anyway.</p>
+        <p>It’s remarkably easy to build a benchmark that produces clean, reproducible results while measuring the wrong thing. You can publish every line of code and every result and still walk away with the wrong conclusion. Transparency makes those errors discoverable. It doesn’t make them impossible.</p>
+        <p>A hundred clean runs of the same flawed experiment can tell you a lot about its repeatability. One person who brings a different set of assumptions to the problem can ask a question that makes you reconsider what you’ve been measuring.</p>
+        <h2>What I’m trying to build</h2>
+        <p>Lately I’ve been trying to answer some of these questions in code, with mixed results. My first project, <a href="https://github.com/OramramLLC/mellyn_security">Mellyn Security</a>, sits between an agent and the tools it calls. It limits which tools the agent can use, tracks what the session has read, and can require approval for particular actions. I even have a tripwire I call the AAD. If it spots a planted secret in traffic, for instance, it can cut the connection.</p>
+        <p>My second project, the <a href="https://github.com/OramramLLC/agent-runtime-assurance-bench">Runtime Assurance Bench (RTAB)</a>, tests whether controls like those deliver the protections they claim. Right now, RTAB is independent of Mellyn’s runtime, but it is not independent of Mellyn’s author.</p>
+        <p>In early testing, RTAB turned up problems in how my own build of Mellyn tracked a session across calls. It also turned up old code paths I thought I’d retired. I consider that a win. The point of an assurance process is to find where your confidence outruns your evidence.</p>
+        <p>Then I got a chance to inspect the inspector. All 162 trials in one run finished, and all 167 file hashes matched. My evidence checker reported “CHECKSUM VERIFY FAILED” anyway. I’d assumed that two log files contained plain JSON because of their filenames. They actually held signed records in a different format.</p>
+        <p>I fixed the checker after I’d seen the results, <a href="https://github.com/OramramLLC/agent-runtime-assurance-bench/blob/master/protocol/decisions.md">documented the change</a>, and recalculated the statistics. The numbers held up. I’d like to think I’d be just as forthcoming if the correction had wiped out a result I was proud of. The hard part is keeping that attitude when it gets personally, professionally, or financially inconvenient.</p>
+        <h2>Inside the reserve</h2>
+        <p>One season when I was working full time as a tandem instructor, we hired a guy to pack and rig for us. I watched him pack for a while, and his work looked sloppy enough to bother me. I couldn’t have told you there was anything wrong with any particular reserve he’d packed. I decided to open a couple of them before their 180-day repack dates anyway.</p>
+        <p>Inside one of those tandem reserves, I found a thick pull-up cord tied all the way around the suspension lines, right up at the slider. He’d double-knotted it.</p>
+        <p>A pull-up cord is a temporary tool we use when we pack. Picture the lines that are supposed to spread apart as the parachute opens, all cinched together just below the canopy. Given the thickness of that cord and where he’d tied it, I wouldn’t have expected the lines spreading outward to generate anywhere near enough force to break it. In my judgment as a rigger, that pack job would almost certainly have killed both the instructor and the passenger if they’d had to cut away the main and deploy the reserve.</p>
+        <p>I showed what I’d found to the local designated parachute rigger examiner. The examiner spoke with the rigger who’d packed the reserve. The rigger later surrendered his certificate. What sticks with me is that there was no way to see that cord from outside the closed container.</p>
+        <p>The reserve was in date. We could have spent the rest of that repack cycle making perfectly uneventful skydives on that rig. Every successful landing under the main would have told us exactly nothing about whether those lines could spread apart.</p>
+        <p>The cord would still have been there.</p>
+        <p>I think about that rig when somebody tells me how many times an AI agent has completed a job without incident. I want to know how many of those jobs actually called on the safeguard they’re asking me to trust. Then I want to know what happened when two safeguards had to work at once.</p>
+        </div>
+      </article>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container container--prose site-footer__inner">
+      <a href="../../">&larr; Home</a>
+      <div class="footer-links">
+        <a href="https://github.com/OramramLLC/mellyn_security">mellyn_security</a>
+        <a href="https://github.com/OramramLLC/agent-runtime-assurance-bench">agent-runtime-assurance-bench</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
